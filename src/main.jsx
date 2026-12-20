@@ -9,6 +9,7 @@ import Chain from './components/Chain.jsx';
 import CheckDigitExplorer from './components/CheckDigitExplorer.jsx';
 
 const NAV = [
+  { id: 'what-we-do', label: 'What we do' },
   { id: 'gap', label: 'The gap' },
   { id: 'rules', label: 'Rules' },
   { id: 'engine', label: 'Engine' },
@@ -379,6 +380,132 @@ function Refusals() {
   );
 }
 
+function WhatWeDo() {
+  const pillars = [
+    {
+      head: 'We build',
+      body:
+        'An offline verification core for land border posts. It reads the travel document, compares the holder to the portrait, checks the camera before trusting either, and records the decision in a ledger that cannot be quietly rewritten.',
+    },
+    {
+      head: 'It serves',
+      body:
+        'Border and immigration agencies at crossings with no chip reader and no leased line; integrators fitting verification into an existing lane; research partners measuring a lane before any traveller is subject to it.',
+    },
+    {
+      head: 'You get',
+      body:
+        'A band, a reason code, an operator instruction and a ledger entry. Four outcomes rather than a pass or fail, because ambiguous evidence deserves a third answer.',
+    },
+  ];
+
+  return (
+    <SectionFrame
+      id="what-we-do"
+      index="§ 03"
+      slug="What we do"
+      title="One job, stated plainly."
+      deck="Document verification, holder verification, and an honest record of both. Nothing adjacent to it."
+      className="section--tight"
+    >
+      <div className="pillars">
+        {pillars.map((pillar) => (
+          <div className="pillars__col" key={pillar.head}>
+            <p className="pillars__head">{pillar.head}</p>
+            <p className="pillars__body">{pillar.body}</p>
+          </div>
+        ))}
+      </div>
+      <p className="pillars__more">
+        <a className="link-inline" href="#project-description">
+          Read the full project description
+        </a>
+      </p>
+    </SectionFrame>
+  );
+}
+
+const DESCRIPTION = [
+  {
+    term: 'The problem',
+    paras: [
+      'Airport verification assumes a document reader, a leased line to a national register, and reliable power. A great many land crossings have two desks, a camera and a generator. Verification there happens by eye, and the record of what happened is a paper book that can be lost, edited, or never written at all.',
+      'Two consequences follow. Genuine documents are checked inconsistently, because there is nothing to check them against. And when a clearance is later questioned, there is no tamper-evident account of who was verified, on which camera, with what result — so an investigation starts from memory.',
+    ],
+  },
+  {
+    term: 'What we build',
+    paras: [
+      'A verification core that assumes nothing is available except a camera and a computer. It parses TD1, TD2 and TD3 machine-readable zones and recomputes every ICAO Doc 9303 check digit including the composite. It compares the live capture to the documentary portrait against a threshold calibrated for that lane. It checks camera integrity before identity, because a frozen camera can return any score you like. It refuses to decide when the capture is unusable and returns an instruction instead. Every decision is appended to a SHA-256 hash chain anyone can recompute offline.',
+      'There is no network capability in the source at all. That is enforced by a test which fails the build, not by a configuration flag. No model download, no cloud, and no personal data in the demo path.',
+    ],
+  },
+  {
+    term: 'Who it serves',
+    paras: [
+      'Border and immigration agencies at crossings the continental programmes do not reach. Integrators who need a verification component they can audit rather than a vendor black box. Research and NGO partners who want to measure a lane before a traveller is subject to it.',
+      'It is not built for airport e-gates, for watchlist matching, or for identifying people in a crowd. Those are different systems resting on different evidence, and the differences are load-bearing.',
+    ],
+  },
+  {
+    term: 'Why it is better',
+    paras: [
+      'Not because the algorithms are novel — equivalent systems are deployed at scale in Europe and the United States. Better for this environment, on four counts.',
+      'It runs where the others cannot: no network, no chip reader, and the weaker guarantee stated plainly instead of hidden behind a percentage. It refuses to decide, with four bands rather than two, because accept-or-reject forces a judgement that the evidence does not support. It cannot be configured into a silent pass, because thresholds are per lane and floored in code. And every claim is testable: 120 tests, check-digit anchors taken from the published ICAO specimen, and a gap register that names what is missing.',
+    ],
+  },
+  {
+    term: 'Key benefits',
+    paras: [
+      'Consistent document checking where there is no infrastructure to check against. A record that survives scrutiny, verifiable by recomputation rather than by trusting the vendor. Escalation instead of guessing when evidence is unusable or the camera is compromised. No exfiltration surface, because a proxy cannot be attacked when there is nothing to proxy. Local calibration, so the false-alarm rate is measured on your cameras and not borrowed from a datasheet. Commodity hardware, no GPU.',
+    ],
+  },
+];
+
+function ProjectDescription() {
+  return (
+    <SectionFrame
+      id="project-description"
+      index="§ 11"
+      slug="Description"
+      title="The project, in full."
+      deck="Written to be read straight through, or lifted into a form that asks the same questions."
+      className="section--tight"
+    >
+      <dl className="deflist">
+        {DESCRIPTION.map((block) => (
+          <div className="deflist__row" key={block.term}>
+            <dt className="deflist__term">{block.term}</dt>
+            <dd className="deflist__desc">
+              {block.paras.map((para, i) => (
+                <p key={i} style={i > 0 ? { marginTop: 'var(--space-3)' } : undefined}>
+                  {para}
+                </p>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <div className="callout">
+        <p className="callout__head">Still needs confirmation</p>
+        <p className="callout__body">
+          Not yet built, and named as such rather than implied: presentation-attack detection, so a
+          printed photograph of the right person currently passes the live capture; an evaluated
+          face embedding; an anchor against whole-file deletion of the ledger; and a completed DPIA
+          with a statutory lawful basis. Deployment engineering — RTSP ingest, a second recogniser,
+          cross-platform CI and code signing — is also outstanding.
+        </p>
+        <p className="callout__body">
+          Every claim in this description is limited to what the repository demonstrates today. No
+          accuracy figure is asserted anywhere on this page: the demo runs on synthetic fixtures,
+          and the calibration numbers it prints are not an operational measurement.
+        </p>
+      </div>
+    </SectionFrame>
+  );
+}
+
 function App() {
   const active = useActiveSection();
 
@@ -395,9 +522,11 @@ function App() {
       <main id="main">
         <Evidence />
 
+        <WhatWeDo />
+
         <SectionFrame
           id="gap"
-          index="§ 03"
+          index="§ 04"
           slug="The gap"
           title="The systems exist. They are in the wrong places."
           className="section--tight"
@@ -432,7 +561,7 @@ function App() {
 
         <SectionFrame
           id="rules"
-          index="§ 04"
+          index="§ 05"
           slug="Ordered rules"
           title="Six rules, in order. The first one that matches decides."
           className="section--wide"
@@ -477,7 +606,7 @@ function App() {
 
         <SectionFrame
           id="engine"
-          index="§ 05"
+          index="§ 06"
           slug="Decision engine"
           title="The rules, executable."
           className="section--tight"
@@ -492,7 +621,7 @@ function App() {
 
         <SectionFrame
           id="chain"
-          index="§ 06"
+          index="§ 07"
           slug="The chain"
           title="Eight stages, one order."
           className="section--tight"
@@ -502,7 +631,7 @@ function App() {
 
         <SectionFrame
           id="check-digits"
-          index="§ 07"
+          index="§ 08"
           slug="Check digits"
           title="A document that proves itself arithmetic."
           className="section--wide"
@@ -519,7 +648,7 @@ function App() {
 
         <SectionFrame
           id="readiness"
-          index="§ 08"
+          index="§ 09"
           slug="Readiness"
           title="What is built, and what is not."
           className="section--tight"
@@ -557,7 +686,7 @@ function App() {
 
         <SectionFrame
           id="deployment"
-          index="§ 09"
+          index="§ 10"
           slug="Deployment"
           title="What it needs."
           className="section--tight"
@@ -571,6 +700,8 @@ function App() {
             ))}
           </dl>
         </SectionFrame>
+
+        <ProjectDescription />
 
         <section id="start" className="section section--wide" aria-labelledby="start-heading">
           <div className="shell">
