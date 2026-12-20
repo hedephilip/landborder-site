@@ -1,0 +1,12 @@
+{
+  "vite": {
+    "pid": 19964,
+    "command": "npm run dev -- --host 127.0.0.1 --port 5176",
+    "cwd": "C:\\Users\\Surface Pro 7 Plus\\AccioWork\\2026-12-20-09-16-27-033-19773d9e\\lbv-cinematic",
+    "logFile": "C:\\Users\\Surface Pro 7 Plus\\AccioWork\\2026-12-20-09-16-27-033-19773d9e\\lbv-cinematic\\.accio\\site-builder\\logs\\vite.log",
+    "startedAt": "2026-12-20T04:06:18.466Z",
+    "url": "http://127.0.0.1:5176",
+    "port": 5176,
+    "mode": "vite"
+  }
+}
