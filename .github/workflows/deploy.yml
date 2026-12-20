@@ -1,0 +1,64 @@
+name: Deploy site
+
+# Rebuilds the Vite bundle and publishes dist/ to the gh-pages branch, which is
+# the branch GitHub Pages is configured to serve.
+#
+# Deliberately uses peaceiris/actions-gh-pages rather than the official
+# configure-pages / deploy-pages pair: the Pages source is currently
+# "branch: gh-pages", and switching to the Actions source would silently change
+# how the site is served. This keeps the existing configuration intact and the
+# published output visible as a real branch.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A second push while a deploy is running should replace it, not queue behind a
+# build of stale source.
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      # Without this, Pages runs the output through Jekyll, which drops files
+      # and directories beginning with an underscore.
+      - name: Disable Jekyll processing
+        run: touch dist/.nojekyll
+
+      - name: Fail if the build produced no entry point
+        run: test -f dist/index.html
+
+      - name: Publish to gh-pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./dist
+          publish_branch: gh-pages
+          # Keeps the published branch a single commit rather than growing the
+          # repository with one full build per deploy.
+          force_orphan: true
+          user_name: 'github-actions[bot]'
+          user_email: '41898282+github-actions[bot]@users.noreply.github.com'
+          commit_message: 'Deploy ${{ github.sha }}'
