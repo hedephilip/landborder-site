@@ -10,6 +10,7 @@ import CheckDigitExplorer from './components/CheckDigitExplorer.jsx';
 
 const NAV = [
   { id: 'what-we-do', label: 'What we do' },
+  { id: 'how-it-works', label: 'How it works' },
   { id: 'gap', label: 'The gap' },
   { id: 'rules', label: 'Rules' },
   { id: 'engine', label: 'Engine' },
@@ -425,6 +426,180 @@ function WhatWeDo() {
   );
 }
 
+const SAFEGUARDS = [
+  {
+    name: 'Lawful basis',
+    have: 'Not applicable. The core makes no legal determination and grants no authority.',
+    need: 'A statutory basis in immigration law, documented before deployment. Consent only where it genuinely is the basis — voluntary trials, staff access. Never as a substitute at a checkpoint, where a refusal is not freely given.',
+  },
+  {
+    name: 'Human review',
+    have: 'Four bands. Only VERIFIED clears; INSPECT and REFER route to a person.',
+    need: 'A named supervisor for REFER, a review time limit, and a recorded reason for every override of the system.',
+  },
+  {
+    name: 'Audit log',
+    have: 'SHA-256 hash chain, fsynced per entry, verified by recomputation rather than trust.',
+    need: 'An off-host anchor against whole-file deletion, a retention schedule, and an access matrix limiting who can read the ledger.',
+  },
+  {
+    name: 'False positives',
+    have: 'Per-lane calibration with a hard floor. No configuration exists that silently passes a document.',
+    need: 'Measured false-accept and false-reject rates on your own cameras, a published operating point, and a written route for a traveller who is wrongly flagged.',
+  },
+  {
+    name: 'Encryption',
+    have: 'None. The reference core has no network at all and stores no images or templates in shadow mode.',
+    need: 'Encryption at rest for the ledger, full-disk encryption on the lane device, and managed keys. Hashing identifiers is not a substitute for encrypting the record.',
+  },
+  {
+    name: 'Bias testing',
+    have: 'Not performed. This is a stated gap, not a pass.',
+    need: 'False-accept and false-reject rates disaggregated by demographic group, published, with remediation completed before go-live.',
+  },
+  {
+    name: 'Privacy',
+    have: 'Images and biometric templates are refused in proof-of-concept mode; document numbers are peppered-hashed, never stored in clear.',
+    need: 'A DPIA, data minimisation, a defined retention limit, and a route for a traveller to ask what was recorded about them.',
+  },
+  {
+    name: 'Protected characteristics',
+    have: 'Never an input to any rule. Race, ethnicity, religion, language, emotion and health are not inferred.',
+    need: 'An independent audit confirming this still holds once the system is in a live lane.',
+  },
+];
+
+function HowItWorks() {
+  const base = import.meta.env.BASE_URL;
+
+  return (
+    <SectionFrame
+      id="how-it-works"
+      index="§ 04"
+      slug="How it works"
+      title="How the system works."
+      deck="A short film of the whole chain, then the conditions under which it may lawfully be used. Both belong on the same page."
+      className="section--tight"
+    >
+      <figure className="player">
+        <video
+          className="player__video"
+          controls
+          playsInline
+          preload="metadata"
+          poster={`${base}video/poster.jpg`}
+          aria-describedby="player-caption"
+        >
+          <source src={`${base}video/explainer.mp4`} type="video/mp4" />
+          Your browser cannot play this video. The full transcript is below.
+        </video>
+        <figcaption id="player-caption" className="player__caption">
+          53 seconds, silent, captions burned in. Every frame is vector geometry rendered from this
+          project's own design system — no stock footage and no generated imagery, so nothing on
+          screen is a feature that does not exist.
+        </figcaption>
+      </figure>
+
+      <div className="explain">
+        <div className="explain__block">
+          <p className="explain__head">What happens at the crossing</p>
+          <p className="explain__body">
+            Authorised personnel present a travel or identity document to a camera. The system reads
+            the machine-readable zone, recomputes every ICAO Doc 9303 check digit, compares the
+            holder to the document portrait, confirms the camera feed is live and unobstructed, and
+            returns one of four bands with a reason code. The officer decides what happens next.
+          </p>
+        </div>
+
+        <div className="explain__block">
+          <p className="explain__head">Where it sits in a border posture</p>
+          <p className="explain__body">
+            A control point is one layer among several. It cannot see a route through forest or
+            river, and this system does not claim to: detecting an unstaffed or back-door crossing is
+            a patrol, sensor and intelligence problem, not a document problem. What a checkpoint can
+            do is make it harder to pass with a document that does not belong to the holder, surface
+            an attempt that would otherwise go unrecorded, and point an officer at the crossings that
+            deserve a second look.
+          </p>
+        </div>
+
+        <div className="explain__block">
+          <p className="explain__head">Decision support, not enforcement</p>
+          <p className="explain__body">
+            Every band except <span className="band-label" style={{ color: 'var(--band-verified)' }}>VERIFIED</span>{' '}
+            routes to a person. INSPECT asks an officer to examine the physical document; REFER asks
+            a supervisor to take over. The software never detains anyone, never refuses entry, and
+            never treats its own output as final. A clearance is an officer's act, taken with the
+            system as one input among others — and that officer remains accountable for it.
+          </p>
+        </div>
+      </div>
+
+      <div className="safeguards">
+        <div className="safeguards__head">
+          <span className="pairs__col">Safeguard</span>
+          <span className="pairs__col">In the core today</span>
+          <span className="pairs__col">Required before a real lane</span>
+        </div>
+        {SAFEGUARDS.map((row) => (
+          <div className="safeguards__row" key={row.name}>
+            <p className="safeguards__name">{row.name}</p>
+            <p className="safeguards__have">
+              <span className="safeguards__tag">In the core</span>
+              {row.have}
+            </p>
+            <p className="safeguards__need">
+              <span className="safeguards__tag">Required</span>
+              {row.need}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div className="callout callout--refer">
+        <p className="callout__head">What this system must never do</p>
+        <p className="callout__body">
+          No decision may rest on appearance, nationality, ethnicity, religion, language, sex, age,
+          disability or any other protected characteristic. None of them is an input to any rule.
+          Race, emotion and health are not inferred from a face. Intent is not predicted from a
+          face or from social media. A document that fails verification is a reason to look, never
+          a finding of guilt.
+        </p>
+        <p className="callout__body">
+          <strong>No accuracy figure is claimed anywhere in this project.</strong> Thresholds are
+          calibrated per lane from labelled pairs, and the calibration prints measured false-accept
+          and false-reject rates on that lane — a measurement on your cameras, at your operating
+          point, not a specification. The demo runs on synthetic fixtures.
+        </p>
+      </div>
+
+      <details className="transcript">
+        <summary className="transcript__summary">Transcript of the film</summary>
+        <div className="transcript__body">
+          {TRANSCRIPT.map((line) => (
+            <p className="transcript__line" key={line.k}>
+              <span className="transcript__k">{line.k}</span>
+              {line.c}
+            </p>
+          ))}
+        </div>
+      </details>
+    </SectionFrame>
+  );
+}
+
+const TRANSCRIPT = [
+  { k: 'The position', c: 'A land border post has two desks, a camera and unreliable power.' },
+  { k: 'The gap', c: 'The verification systems built for airports assume a reader, a leased line and a national register. None of them is at the crossing.' },
+  { k: 'Capture', c: 'An unreadable image is not evidence, so the system returns an instruction instead of a decision.' },
+  { k: 'Document', c: 'Every ICAO Doc 9303 check digit is recomputed, the composite included. One wrong character is enough.' },
+  { k: 'Holder', c: 'One live capture against one document portrait, scored against a threshold calibrated for that lane.' },
+  { k: 'Order of checks', c: 'The camera is checked before the face. A frozen feed can return any score you like.' },
+  { k: 'The outcome', c: 'Four bands, because a pass or a fail forces a judgement that ambiguous evidence cannot support.' },
+  { k: 'The record', c: 'Every decision is appended to a SHA-256 chain, verifiable by anyone who can run the same arithmetic.' },
+  { k: 'The limits', c: 'The gaps are published on the same page as the claims. That is the point, not a concession.' },
+];
+
 const DESCRIPTION = [
   {
     term: 'The problem',
@@ -466,7 +641,7 @@ function ProjectDescription() {
   return (
     <SectionFrame
       id="project-description"
-      index="§ 11"
+      index="§ 12"
       slug="Description"
       title="The project, in full."
       deck="Written to be read straight through, or lifted into a form that asks the same questions."
@@ -524,9 +699,11 @@ function App() {
 
         <WhatWeDo />
 
+        <HowItWorks />
+
         <SectionFrame
           id="gap"
-          index="§ 04"
+          index="§ 05"
           slug="The gap"
           title="The systems exist. They are in the wrong places."
           className="section--tight"
@@ -561,7 +738,7 @@ function App() {
 
         <SectionFrame
           id="rules"
-          index="§ 05"
+          index="§ 06"
           slug="Ordered rules"
           title="Six rules, in order. The first one that matches decides."
           className="section--wide"
@@ -606,7 +783,7 @@ function App() {
 
         <SectionFrame
           id="engine"
-          index="§ 06"
+          index="§ 07"
           slug="Decision engine"
           title="The rules, executable."
           className="section--tight"
@@ -621,7 +798,7 @@ function App() {
 
         <SectionFrame
           id="chain"
-          index="§ 07"
+          index="§ 08"
           slug="The chain"
           title="Eight stages, one order."
           className="section--tight"
@@ -631,7 +808,7 @@ function App() {
 
         <SectionFrame
           id="check-digits"
-          index="§ 08"
+          index="§ 09"
           slug="Check digits"
           title="A document that proves itself arithmetic."
           className="section--wide"
@@ -648,7 +825,7 @@ function App() {
 
         <SectionFrame
           id="readiness"
-          index="§ 09"
+          index="§ 10"
           slug="Readiness"
           title="What is built, and what is not."
           className="section--tight"
@@ -686,7 +863,7 @@ function App() {
 
         <SectionFrame
           id="deployment"
-          index="§ 10"
+          index="§ 11"
           slug="Deployment"
           title="What it needs."
           className="section--tight"
